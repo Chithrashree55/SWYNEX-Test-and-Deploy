@@ -1,0 +1,131 @@
+T01 | PASS | Normal input
+Expected: Catalog returns 24 records; valid POST creates confirmed booking; GET lists it.
+Observed: GET services 200: 24 exact records; POST 201: HE-261A4C617850, confirmed; GET bookings 200: one matching record.
+
+T02 | PASS | Missing or empty input
+Expected: POST with empty object rejected with 400; no reservation added.
+Observed: HTTP 400: Service, date and time are required. Booking count unchanged.
+
+T03 | PASS | Constraint violation
+Expected: Unavailable slot rejected with HTTP 422; no booking added.
+Observed: HTTP 422: Choose the available slot: 11:00. Booking count unchanged.
+
+T04 | PASS | Duplicate booking
+Expected: Repeated confirmed service/date/time rejected with 409.
+Observed: HTTP 409: This service and time are already booked. Choose another date or cancel the existing booking.
+
+T05 | PASS | Cancel and rebook
+Expected: Cancellation changes status; released slot can be booked again.
+Observed: PATCH 200: cancelled; same date and slot rebooked with POST 201 and new ID.
+
+T06 | PASS | Past date
+Expected: Past calendar date rejected with 422.
+Observed: HTTP 422: Choose a date from today through the next 90 days.
+
+T07 | PASS | Contact data minimization
+Expected: API rejects contact fields; booking list contains no contact details.
+Observed: HTTP 400 for extra contact field; GET response contains no email or customer name.
+
+T08 | PASS | JS catalog loading and fetch
+Expected: Initial loading state; real HTTP GET; 24 cards rendered in DOM double.
+Observed: Loading placeholder retained during pending GET; after actual GET, 24 cards and search returns one.
+
+T09 | PASS | JS missing input
+Expected: Five corrective field messages; no POST.
+Observed: Choose a service from the list. | Choose an appointment date. | Select a service first, then choose its available time. | Enter a fictional customer name. | Enter a fictional email address.; POST not sent.
+
+T10 | PASS | JS API submission and loading
+Expected: Actual POST with only service_id/date/time; disabled controls; confirmation from response.
+Observed: Pending state and disabled submit verified; real booking HE-DE29648C249A confirmed; payload contains only booking fields.
+
+T11 | PASS | JS duplicate API response
+Expected: Real POST receives 409; error displayed and controls re-enabled.
+Observed: This service and time are already booked. Choose another date or cancel the existing booking.; controls re-enabled.
+
+T12 | PASS | JS network failure
+Expected: Simulated failed POST shows retry guidance with no false confirmation.
+Observed: Unable to reach the mock API. Check the server and try again. Form data retained; retry is enabled.
+
+T13 | PASS | JS history and cancel
+Expected: Real GET loads history, PATCH cancels and refreshed GET shows cancelled.
+Observed: History GET: Confirmed; PATCH with pending state; refreshed GET: Cancelled.
+
+T14 | PASS | JS failed catalog
+Expected: Failed GET prevents booking and gives corrective message.
+Observed: Unable to load services from the mock API. Start server.py and refresh this page.
+
+T15 | PASS | JS data field mapping
+Expected: All 24 service selections use exact supplied records and slots.
+Observed: 24/24 service selections and all five supplied fields matched.
+
+T16 | PASS | Keyboard menu event logic (DOM double)
+Expected: Menu opens; Escape closes it, updates aria-expanded and restores focus.
+Observed: Click handler expanded menu; Escape handler removed open state and requested focus on menu. DOM double, not real keyboard navigation.
+
+T17 | PASS | Recover from failed POST (DOM double + real HTTP)
+Expected: Failed POST leaves data intact, retry creates exactly one booking.
+Observed: Injected network failure followed by actual HTTP retry; exactly one confirmed SERVICE-0002 reservation.
+
+T18 | PASS | Actual HTTP catalog fault and recovery
+Expected: First GET 503, retry 200 and all 24 services.
+Observed: GET 503 with retry guidance; second GET 200 with 24 records.
+
+T19 | PASS | Actual HTTP booking fault and recovery
+Expected: Failed POST creates nothing; retry succeeds once.
+Observed: First POST HTTP 503, zero bookings; retry HTTP 201, exactly one confirmed (HE-28A86E9E4782).
+
+T20 | PASS | Static responsive and keyboard markup
+Expected: All pages have viewport, accessible labels, focusable main and skip link.
+Observed: 4 pages: viewport meta, unique IDs, main focus target, skip link, valid label references, no positive tabindex.
+
+T21 | PASS | Static mobile CSS and keyboard focus rules
+Expected: Responsive and focus styles exist; real rendering requires browser.
+Observed: Mobile grid/form collapse, tablet menu breakpoint, focus styling and reduced-motion rules present. Source check only.
+
+B08 | PASS | Browser catalog loading and search
+Expected: Loading appears before GET completes; 24 cards and functioning search.
+Observed: Visible catalog loading message, then 24 service cards; search narrows to one and clears to 24.
+
+B09 | PASS | Browser required field validation
+Expected: Missing date/time/contact fields show corrective errors and no POST.
+Observed: Required field messages visible; confirmation stays hidden; no POST sent.
+
+B10 | PASS | Browser booking request and loading
+Expected: Real POST with only ID/date/time; loading/disabled state; success panel with returned ID.
+Observed: POST 201, request includes exactly ID/date/time (no contacts); disabled confirming button and loading text observed; confirmation shows HE-5354FC4CD524.
+
+B11 | PASS | Browser API rejection
+Expected: Duplicate booking receives 409 and displays actionable error.
+Observed: POST 409; corrective server error displayed; confirm button re-enabled.
+
+B12 | PASS | Browser network failure
+Expected: Aborted POST leaves form usable with API error feedback.
+Observed: Browser intentionally aborted POST to simulate network failure; error shown, form retained and button re-enabled.
+
+B13 | PASS | Browser history and cancellation
+Expected: GET history, PATCH cancellation and updated status.
+Observed: GET list displays confirmed record; PATCH 200, cancelling state, then refreshed list shows Cancelled.
+
+B14 | PASS | Mobile layout
+Expected: At 390px, booking and catalog fit the viewport and menu works.
+Observed: 390 px booking and catalog: no horizontal overflow; menu navigation works; 24 services fetched.
+
+B15 | PASS | Catalog API failure and recovery
+Expected: GET 503 shows error; retry via refresh recovers.
+Observed: Injected GET 503 displays catalog error; refresh after clearing injected failure recovers 24 cards.
+
+B16 | PASS | Real-browser keyboard navigation
+Expected: Keyboard-only skip, mobile navigation and focus restoration.
+Observed: Tab reached skip link, Enter focused main, menu opened with Enter, Escape closed and restored focus.
+
+B17 | PASS | Real-browser responsive widths
+Expected: No horizontal page overflow at 5 widths on all 4 pages.
+Observed: All four pages fit 320, 390, 768, 1024 and 1440px viewports.
+
+B18 | PASS | Real-browser failed-request recovery
+Expected: Failed POST then retry succeeds.
+Observed: Network fault retained form; retry succeeded without re-entry.
+
+T22 | PASS | Local sandbox deployment smoke
+Expected: All pages/assets 200, catalog 200, server source blocked.
+Observed: GET /: 200 (text/html); GET /index.html: 200 (text/html); GET /services.html: 200 (text/html); GET /booking.html: 200 (text/html); GET /bookings.html: 200 (text/html); GET /assets/styles.css: 200 (text/css); GET /assets/app.js: 200 (text/javascript); GET /api/services: 200; 24 rows; GET /server.py: 404 (not served)

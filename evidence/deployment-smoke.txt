@@ -1,0 +1,10 @@
+Local sandbox preview: http://127.0.0.1:56812
+GET /: 200 (text/html)
+GET /index.html: 200 (text/html)
+GET /services.html: 200 (text/html)
+GET /booking.html: 200 (text/html)
+GET /bookings.html: 200 (text/html)
+GET /assets/styles.css: 200 (text/css)
+GET /assets/app.js: 200 (text/javascript)
+GET /api/services: 200; 24 rows
+GET /server.py: 404 (not served)

@@ -1,0 +1,1 @@
+24 records, 5 fields, unique IDs; supplied CSV and mock JSON match exactly. Working JSON generated.

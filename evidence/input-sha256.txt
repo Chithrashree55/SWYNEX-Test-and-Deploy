@@ -1,0 +1,7 @@
+5efabf76ea3a4928067c63ac315485586b9fcb83a87227c1b2af6222d3f925b6  inputs/data-dictionary(3).csv
+c691cd5af642ba05b36bc08e399fe24664294ed40f019450a6af53de88f012d3  inputs/learning-guide(3).pdf
+a4bb5f5a91fec5cfa4da5c2d9618bc2eaf18a033a1a2909dfe6d0301366c85ad  inputs/mock-input(3).json
+54762f5756b35bad1bdd7c92c833b3102815a394fb45e88156f6e1cc32bde190  inputs/practice-data(3).csv
+63c644d9639c3aff586f65b6790b1eba55abcb9d28a5eb9296f0d280a6c44839  inputs/submission-checklist(3).pdf
+5a19acfd1b100e45e6c55de4e4e1a4d8b7acb56eddb78467a923faab5386d3a3  inputs/task-brief(3).pdf
+559469c6637a84f024cab3552f16cf0371316e75826635384aa369fcbcae8f7e  inputs/validation-template(3).csv

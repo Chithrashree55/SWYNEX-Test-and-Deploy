@@ -1,0 +1,2 @@
+# Optional browser tests only; Python server uses the standard library.
+playwright

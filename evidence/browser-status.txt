@@ -1,0 +1,2 @@
+Browser suite executed; inspect individual results.
+Browser runtime and layout tests are distinct from Node DOM-double/static source tests.
